@@ -1,26 +1,16 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-gradient-to-br from-teal-400 to-purple-500 text-gray-900;
+  transition: background 0.3s ease;
+  margin: 0;
+  padding: 0;
+}
+
+html.dark body {
+  @apply bg-gradient-to-br from-[#0F2027] via-[#1c5264] to-[#2C5364] text-gray-100;
+}
+
+html, body {
+  overflow-x: hidden;
 }
