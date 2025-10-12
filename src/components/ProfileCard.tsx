@@ -32,9 +32,7 @@ export default function ProfileCard() {
           <a href="https://twitter.com/rajdipmalo" target="_blank" rel="noopener noreferrer">
             <FaTwitter className="text-teal-500 hover:text-teal-400 text-2xl cursor-pointer transition-colors" />
           </a>
-          <a href="https://linkedin.com/in/rajdip-m" target="_blank" rel="noopener noreferrer">
-            <FaLinkedin className="text-teal-500 hover:text-teal-400 text-2xl cursor-pointer transition-colors" />
-          </a>
+
         </div>
       </div>
 
