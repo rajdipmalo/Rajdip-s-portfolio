@@ -3,7 +3,8 @@ export interface Project {
   title: string;
   description: string;
   url: string;
-  image: string;
+  github: string;
+  techStack: string[];
 }
 
 export interface ContactSubmission {

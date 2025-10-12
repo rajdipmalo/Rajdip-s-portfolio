@@ -18,14 +18,20 @@ export default function Home() {
 
   useEffect(() => {
     const fetchProjects = async () => {
-      const querySnapshot = await getDocs(collection(db, "projects"));
-      const projectsData: Project[] = querySnapshot.docs.map((doc) => ({
-        id: doc.id,
-        ...doc.data(),
-      })) as Project;
-      setProjects(projectsData);
-      setLoading(false);
+      try {
+        const querySnapshot = await getDocs(collection(db, "projects"));
+        const projectsData: Project[] = querySnapshot.docs.map((doc) => ({
+          id: doc.id,
+          ...doc.data(),
+        })) as Project[];
+        setProjects(projectsData);
+      } catch (error) {
+        console.error("Error fetching projects:", error);
+      } finally {
+        setLoading(false);
+      }
     };
+
     fetchProjects();
   }, []);
 
@@ -69,7 +75,7 @@ export default function Home() {
       </section>
 
       {/* Projects */}
-      <section id="projects">
+      <section id="projects" className="mb-16">
         <h2 className="text-2xl font-bold mb-4">Projects</h2>
         {loading ? (
           <p>Loading...</p>
@@ -85,12 +91,12 @@ export default function Home() {
       </section>
 
       {/* Certifications */}
-      <section id="certifications">
+      <section id="certifications" className="mb-16">
         <CertificationsCard />
       </section>
 
       {/* Education / Work */}
-      <section id="work">
+      <section id="work" className="mb-16">
         <WorkCard />
       </section>
 
